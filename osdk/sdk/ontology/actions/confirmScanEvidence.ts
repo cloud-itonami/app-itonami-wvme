@@ -11,22 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace confirmScanEvidence {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capturedAt: {
+      displayName: 'CapturedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    cvssScore: {
-      displayName: 'CvssScore';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    detectedAt: {
-      displayName: 'DetectedAt';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -41,8 +41,8 @@ export namespace confirmScanEvidence {
       nullable: false;
       type: 'string';
     };
-    evidencePayload: {
-      displayName: 'EvidencePayload';
+    evidenceDigest: {
+      displayName: 'EvidenceDigest';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -53,11 +53,11 @@ export namespace confirmScanEvidence {
       nullable: false;
       type: 'string';
     };
-    findingTitle: {
-      displayName: 'FindingTitle';
+    findingCount: {
+      displayName: 'FindingCount';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -65,14 +65,32 @@ export namespace confirmScanEvidence {
       nullable: false;
       type: 'string';
     };
-    scannerSource: {
-      displayName: 'ScannerSource';
+    isConfirmed: {
+      displayName: 'IsConfirmed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    severityLevel: {
-      displayName: 'SeverityLevel';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    riskScore: {
+      displayName: 'RiskScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    scanType: {
+      displayName: 'ScanType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +110,36 @@ export namespace confirmScanEvidence {
   };
 
   /**
-   * Marks a scan evidence record as human-confirmed, updating the isConfirmed flag and recording the confirming operator.
+   * Marks a scan evidence record as manually confirmed by an operator, enabling downstream report generation.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capturedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly cvssScore: ActionParam.PrimitiveType<'double'>;
-
-    readonly detectedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly evidencePayload?: ActionParam.PrimitiveType<'string'> | null;
+    readonly evidenceDigest?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly findingTitle: ActionParam.PrimitiveType<'string'>;
+    readonly findingCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly scannerSource?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isConfirmed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly severityLevel: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly riskScore: ActionParam.PrimitiveType<'double'>;
+
+    readonly scanType: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace confirmScanEvidence {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a scan evidence record as human-confirmed, updating the isConfirmed flag and recording the confirming operator.
+     * Marks a scan evidence record as manually confirmed by an operator, enabling downstream report generation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: confirmScanEvidence.Params,
@@ -140,30 +164,33 @@ export namespace confirmScanEvidence {
 }
 
 /**
- * Marks a scan evidence record as human-confirmed, updating the isConfirmed flag and recording the confirming operator.
+ * Marks a scan evidence record as manually confirmed by an operator, enabling downstream report generation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [capturedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"double">} cvssScore
- * @param {ActionParam.PrimitiveType<"timestamp">} [detectedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} [evidencePayload]
+ * @param {ActionParam.PrimitiveType<"string">} [evidenceDigest]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} findingTitle
+ * @param {ActionParam.PrimitiveType<"integer">} findingCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [scannerSource]
- * @param {ActionParam.PrimitiveType<"string">} severityLevel
+ * @param {ActionParam.PrimitiveType<"boolean">} [isConfirmed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} riskScore
+ * @param {ActionParam.PrimitiveType<"string">} scanType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface confirmScanEvidence extends ActionDefinition<confirmScanEvidence.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'confirmScanEvidence';
-    description: 'Marks a scan evidence record as human-confirmed, updating the isConfirmed flag and recording the confirming operator.';
+    description: 'Marks a scan evidence record as manually confirmed by an operator, enabling downstream report generation.';
     displayName: 'Confirm Scan Evidence';
     modifiedEntities: {
       ScanEvidence: {

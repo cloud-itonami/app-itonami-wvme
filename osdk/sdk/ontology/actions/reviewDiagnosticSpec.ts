@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace reviewDiagnosticSpec {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    categoryCode: {
+      displayName: 'CategoryCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,26 +59,26 @@ export namespace reviewDiagnosticSpec {
       nullable: false;
       type: 'string';
     };
-    ipaReference: {
-      displayName: 'IpaReference';
+    isEnabled: {
+      displayName: 'IsEnabled';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    lastModifiedAt: {
+      displayName: 'LastModifiedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    majorCategory: {
-      displayName: 'MajorCategory';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    minorCategory: {
-      displayName: 'MinorCategory';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    owaspReference: {
-      displayName: 'OwaspReference';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -76,6 +88,12 @@ export namespace reviewDiagnosticSpec {
       multiplicity: false;
       nullable: true;
       type: 'double';
+    };
+    subcategoryCode: {
+      displayName: 'SubcategoryCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +110,13 @@ export namespace reviewDiagnosticSpec {
   };
 
   /**
-   * Updates the lastReviewedAt timestamp and optionally toggles isActive for a diagnostic specification item.
+   * Initiates a review of a diagnostic specification item against OWASP and IPA standards, toggling enabled state.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly categoryCode: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly diagnosisMethod: ActionParam.PrimitiveType<'string'>;
@@ -107,15 +129,17 @@ export namespace reviewDiagnosticSpec {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly ipaReference?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly majorCategory: ActionParam.PrimitiveType<'string'>;
+    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly minorCategory: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly owaspReference?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly severityWeight?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly subcategoryCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace reviewDiagnosticSpec {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the lastReviewedAt timestamp and optionally toggles isActive for a diagnostic specification item.
+     * Initiates a review of a diagnostic specification item against OWASP and IPA standards, toggling enabled state.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: reviewDiagnosticSpec.Params,
@@ -140,31 +164,34 @@ export namespace reviewDiagnosticSpec {
 }
 
 /**
- * Updates the lastReviewedAt timestamp and optionally toggles isActive for a diagnostic specification item.
+ * Initiates a review of a diagnostic specification item against OWASP and IPA standards, toggling enabled state.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} categoryCode
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} diagnosisMethod
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [ipaReference]
- * @param {ActionParam.PrimitiveType<"string">} majorCategory
- * @param {ActionParam.PrimitiveType<"string">} minorCategory
- * @param {ActionParam.PrimitiveType<"string">} [owaspReference]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isEnabled]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} [severityWeight]
+ * @param {ActionParam.PrimitiveType<"string">} subcategoryCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface reviewDiagnosticSpec extends ActionDefinition<reviewDiagnosticSpec.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'reviewDiagnosticSpec';
-    description: 'Updates the lastReviewedAt timestamp and optionally toggles isActive for a diagnostic specification item.';
-    displayName: 'Review Diagnostic Spec Item';
+    description: 'Initiates a review of a diagnostic specification item against OWASP and IPA standards, toggling enabled state.';
+    displayName: 'Review Diagnostic Spec';
     modifiedEntities: {
       DiagnosticSpecItem: {
         created: true;

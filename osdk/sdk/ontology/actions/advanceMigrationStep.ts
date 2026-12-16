@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace advanceMigrationStep {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    completionPercent: {
+      displayName: 'CompletionPercent';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,8 +59,8 @@ export namespace advanceMigrationStep {
       nullable: false;
       type: 'string';
     };
-    isBlocking: {
-      displayName: 'IsBlocking';
+    isBlocked: {
+      displayName: 'IsBlocked';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -59,17 +71,23 @@ export namespace advanceMigrationStep {
       nullable: false;
       type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    targetWave: {
-      displayName: 'TargetWave';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,13 +101,23 @@ export namespace advanceMigrationStep {
       nullable: false;
       type: 'string';
     };
+    waveNumber: {
+      displayName: 'WaveNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
   };
 
   /**
-   * Transitions a migration record from in-progress to completed, stamping the completion timestamp.
+   * Advances the migration record to the next step in the wave plan, updating completion percentage and timestamps.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly completionPercent: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,23 +129,27 @@ export namespace advanceMigrationStep {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isBlocking?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isBlocked?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly migrationStep: ActionParam.PrimitiveType<'string'>;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly targetWave: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly waveNumber: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transitions a migration record from in-progress to completed, stamping the completion timestamp.
+     * Advances the migration record to the next step in the wave plan, updating completion percentage and timestamps.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: advanceMigrationStep.Params,
@@ -132,29 +164,33 @@ export namespace advanceMigrationStep {
 }
 
 /**
- * Transitions a migration record from in-progress to completed, stamping the completion timestamp.
+ * Advances the migration record to the next step in the wave plan, updating completion percentage and timestamps.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
+ * @param {ActionParam.PrimitiveType<"double">} completionPercent
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isBlocking]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isBlocked]
  * @param {ActionParam.PrimitiveType<"string">} migrationStep
- * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"integer">} targetWave
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"integer">} waveNumber
  */
 export interface advanceMigrationStep extends ActionDefinition<advanceMigrationStep.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'advanceMigrationStep';
-    description: 'Transitions a migration record from in-progress to completed, stamping the completion timestamp.';
+    description: 'Advances the migration record to the next step in the wave plan, updating completion percentage and timestamps.';
     displayName: 'Advance Migration Step';
     modifiedEntities: {
       MigrationRecord: {

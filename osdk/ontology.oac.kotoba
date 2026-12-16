@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-wvme")
   (:iri-base "https://itonami.cloud/ns/wvme-vulnerability-diagnosis#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :wvme-vulnerability-diagnosis/DiagnosticSpecItem
     (:extends [:kotoba/Resource])
-    (:implements [:wvme-vulnerability-diagnosis/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :wvme-vulnerability-diagnosis/entityId)
-    (:required [:wvme-vulnerability-diagnosis/entityId :wvme-vulnerability-diagnosis/majorCategory :wvme-vulnerability-diagnosis/minorCategory :wvme-vulnerability-diagnosis/diagnosisMethod :wvme-vulnerability-diagnosis/owaspReference :wvme-vulnerability-diagnosis/ipaReference :wvme-vulnerability-diagnosis/severityWeight])
-    (:invariant "Every DiagnosticSpecItem must have at least one of owaspReference or ipaReference set, and lastReviewedAt must not be older than 365 days.")
-    (:meaning "Ensures every diagnostic spec item is traceable to an external standard (OWASP or IPA) and has been reviewed within a defined interval."))
+    (:required [:wvme-vulnerability-diagnosis/entityId :wvme-vulnerability-diagnosis/categoryCode :wvme-vulnerability-diagnosis/subcategoryCode :wvme-vulnerability-diagnosis/diagnosisMethod :wvme-vulnerability-diagnosis/severityWeight :wvme-vulnerability-diagnosis/isEnabled :wvme-vulnerability-diagnosis/lastModifiedAt])
+    (:invariant "Every DiagnosticSpecItem must have a valid categoryCode and diagnosisMethod; isEnabled cannot be true without a corresponding OperatorProfil")
+    (:meaning "Governs the lifecycle and integrity of diagnostic specification items aligned with OWASP and IPA standards."))
 
   (class :wvme-vulnerability-diagnosis/DispatchMethod
     (:extends [:kotoba/Resource])
-    (:implements [:wvme-vulnerability-diagnosis/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :wvme-vulnerability-diagnosis/entityId)
-    (:required [:wvme-vulnerability-diagnosis/entityId :wvme-vulnerability-diagnosis/methodName :wvme-vulnerability-diagnosis/targetEndpoint :wvme-vulnerability-diagnosis/requestSchema :wvme-vulnerability-diagnosis/responseSchema :wvme-vulnerability-diagnosis/isAsync :wvme-vulnerability-diagnosis/timeoutMs])
-    (:invariant "A ScanEvidence record with isConfirmed=true must be linked to an OperatorProfile with isActive=true; confirmed records cannot transition bac")
-    (:meaning "Guarantees that scan evidence is only marked confirmed by an active operator profile and that confirmed evidence is never deleted."))
+    (:required [:wvme-vulnerability-diagnosis/entityId :wvme-vulnerability-diagnosis/methodName :wvme-vulnerability-diagnosis/targetEndpoint :wvme-vulnerability-diagnosis/timeoutMs :wvme-vulnerability-diagnosis/isActive :wvme-vulnerability-diagnosis/registeredAt])
+    (:invariant "evidenceDigest must be a valid SHA-256 hex string; isConfirmed requires a linked OperatorProfile with isActive=true.")
+    (:meaning "Ensures scan evidence records are tamper-evident and traceable to their originating dispatch method and spec item."))
 
   (class :wvme-vulnerability-diagnosis/ScanEvidence
     (:extends [:kotoba/Resource])
-    (:implements [:wvme-vulnerability-diagnosis/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :wvme-vulnerability-diagnosis/entityId)
-    (:required [:wvme-vulnerability-diagnosis/entityId :wvme-vulnerability-diagnosis/findingTitle :wvme-vulnerability-diagnosis/severityLevel :wvme-vulnerability-diagnosis/cvssScore :wvme-vulnerability-diagnosis/evidencePayload :wvme-vulnerability-diagnosis/scannerSource :wvme-vulnerability-diagnosis/detectedAt])
-    (:invariant "For any two MigrationRecords sharing the same targetWave, a record with status=completed must have a predecessor record (lower ordinal) also")
-    (:meaning "Enforces that migration steps within the same wave are completed in sequence and that no step is marked completed before its predecessor."))
-
-  (class :wvme-vulnerability-diagnosis/OperatorProfile
-    (:extends [:kotoba/Resource])
-    (:implements [:wvme-vulnerability-diagnosis/DomainGovernedArtifact])
-    (:primary-key :wvme-vulnerability-diagnosis/entityId)
-    (:required [:wvme-vulnerability-diagnosis/entityId :wvme-vulnerability-diagnosis/profileName :wvme-vulnerability-diagnosis/soulDirective :wvme-vulnerability-diagnosis/cronSchedule :wvme-vulnerability-diagnosis/evidenceScriptPath :wvme-vulnerability-diagnosis/isActive :wvme-vulnerability-diagnosis/lastActivatedAt])
-    (:invariant "Once a DesktopBundleArtifact has isSigned=true, no property other than builtAt may be mutated.")
-    (:meaning "Prevents modification of a registered desktop bundle artifact after it has been signed or distributed."))
+    (:required [:wvme-vulnerability-diagnosis/entityId :wvme-vulnerability-diagnosis/scanType :wvme-vulnerability-diagnosis/findingCount :wvme-vulnerability-diagnosis/riskScore :wvme-vulnerability-diagnosis/isConfirmed :wvme-vulnerability-diagnosis/capturedAt :wvme-vulnerability-diagnosis/evidenceDigest])
+    (:invariant "waveNumber must be monotonically increasing; isBlocked=true prevents advance-migration-step from executing.")
+    (:meaning "Enforces ordered progression through migration waves with no step skipped or executed out of sequence."))
 
   (class :wvme-vulnerability-diagnosis/MigrationRecord
     (:extends [:kotoba/Resource])
-    (:implements [:wvme-vulnerability-diagnosis/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :wvme-vulnerability-diagnosis/entityId)
-    (:required [:wvme-vulnerability-diagnosis/entityId :wvme-vulnerability-diagnosis/migrationStep :wvme-vulnerability-diagnosis/status :wvme-vulnerability-diagnosis/targetWave :wvme-vulnerability-diagnosis/completedAt :wvme-vulnerability-diagnosis/isBlocking])
-    (:invariant "Every DispatchMethod must have a non-empty targetEndpoint and must be linked to at least one OperatorProfile via operatorProfileManagesDispa")
-    (:meaning "Ensures every dispatch method has a valid target endpoint and that no method is orphaned (no operator profile manages it)."))
+    (:required [:wvme-vulnerability-diagnosis/entityId :wvme-vulnerability-diagnosis/migrationStep :wvme-vulnerability-diagnosis/waveNumber :wvme-vulnerability-diagnosis/completionPercent :wvme-vulnerability-diagnosis/isBlocked :wvme-vulnerability-diagnosis/startedAt :wvme-vulnerability-diagnosis/completedAt])
+    (:invariant "activatedAt must be non-null when isActive=true; cronJobCount must be >= 0.")
+    (:meaning "Controls operator profile lifecycle ensuring only activated profiles can manage migrations and validate specs."))
+
+  (class :wvme-vulnerability-diagnosis/OperatorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :wvme-vulnerability-diagnosis/entityId)
+    (:required [:wvme-vulnerability-diagnosis/entityId :wvme-vulnerability-diagnosis/profileName :wvme-vulnerability-diagnosis/soulDigest :wvme-vulnerability-diagnosis/cronJobCount :wvme-vulnerability-diagnosis/isActive :wvme-vulnerability-diagnosis/activatedAt])
+    (:invariant "bundleVersion must match semver pattern; isSigned=true requires a valid bundleSizeBytes > 0.")
+    (:meaning "Tracks the provenance and integrity of desktop bundle artifacts from migration through registration."))
 
   (class :wvme-vulnerability-diagnosis/DesktopBundleArtifact
     (:extends [:kotoba/Resource])
-    (:implements [:wvme-vulnerability-diagnosis/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :wvme-vulnerability-diagnosis/entityId)
-    (:required [:wvme-vulnerability-diagnosis/entityId :wvme-vulnerability-diagnosis/bundleVersion :wvme-vulnerability-diagnosis/platform :wvme-vulnerability-diagnosis/nativeBinaryPath :wvme-vulnerability-diagnosis/webAssetManifest :wvme-vulnerability-diagnosis/capabilityManifest :wvme-vulnerability-diagnosis/builtAt])
+    (:required [:wvme-vulnerability-diagnosis/entityId :wvme-vulnerability-diagnosis/bundleVersion :wvme-vulnerability-diagnosis/platformTarget :wvme-vulnerability-diagnosis/bundleSizeBytes :wvme-vulnerability-diagnosis/isSigned :wvme-vulnerability-diagnosis/registeredAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A Tauri desktop application bundle artifact including native binaries, web assets, and capability manifests."))
+    (:meaning "Tauri desktop application bundle artifact containing the WVME diagnosis actor runtime and vendor assets."))
 
-  (relation :wvme-vulnerability-diagnosis/specItemCoversDispatchMethod
+  (relation :wvme-vulnerability-diagnosis/specItemHasEvidence
     (:from :wvme-vulnerability-diagnosis/DiagnosticSpecItem)
-    (:to :wvme-vulnerability-diagnosis/DispatchMethod)
+    (:to :wvme-vulnerability-diagnosis/ScanEvidence)
     (:foreign-key :wvme-vulnerability-diagnosis/entityId))
 
-  (relation :wvme-vulnerability-diagnosis/dispatchMethodProducesEvidence
+  (relation :wvme-vulnerability-diagnosis/dispatchMethodInvokesScan
     (:from :wvme-vulnerability-diagnosis/DispatchMethod)
     (:to :wvme-vulnerability-diagnosis/ScanEvidence)
     (:foreign-key :wvme-vulnerability-diagnosis/entityId))
 
-  (relation :wvme-vulnerability-diagnosis/operatorProfileManagesDispatch
+  (relation :wvme-vulnerability-diagnosis/operatorProfileManagesMigration
     (:from :wvme-vulnerability-diagnosis/OperatorProfile)
-    (:to :wvme-vulnerability-diagnosis/DispatchMethod)
+    (:to :wvme-vulnerability-diagnosis/MigrationRecord)
     (:foreign-key :wvme-vulnerability-diagnosis/entityId))
 
-  (relation :wvme-vulnerability-diagnosis/migrationRecordTracksBundle
+  (relation :wvme-vulnerability-diagnosis/migrationRecordProducesBundle
     (:from :wvme-vulnerability-diagnosis/MigrationRecord)
     (:to :wvme-vulnerability-diagnosis/DesktopBundleArtifact)
     (:foreign-key :wvme-vulnerability-diagnosis/entityId))
 
-  (relation :wvme-vulnerability-diagnosis/scanEvidenceMapsToSpecItem
-    (:from :wvme-vulnerability-diagnosis/ScanEvidence)
-    (:to :wvme-vulnerability-diagnosis/DiagnosticSpecItem)
+  (relation :wvme-vulnerability-diagnosis/specItemValidatedByOperator
+    (:from :wvme-vulnerability-diagnosis/DiagnosticSpecItem)
+    (:to :wvme-vulnerability-diagnosis/OperatorProfile)
     (:foreign-key :wvme-vulnerability-diagnosis/entityId))
 
-  (action :wvme-vulnerability-diagnosis/confirm-scan-evidence
-    (:target :wvme-vulnerability-diagnosis/ScanEvidence)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Marks a scan evidence record as human-confirmed, updating the isConfirmed flag and recording the confirming operator."))
+  (cross-relation :wvme-vulnerability-diagnosis/wvmeVulnerabilityDiagnosisToRepositoryAnchor
+    (:from :wvme-vulnerability-diagnosis/DiagnosticSpecItem)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :wvme-vulnerability-diagnosis/repositoryAnchorId))
 
-  (action :wvme-vulnerability-diagnosis/activate-operator-profile
-    (:target :wvme-vulnerability-diagnosis/OperatorProfile)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Enables an operator profile by setting isActive to true and recording the activation timestamp."))
-
-  (action :wvme-vulnerability-diagnosis/advance-migration-step
-    (:target :wvme-vulnerability-diagnosis/MigrationRecord)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Transitions a migration record from in-progress to completed, stamping the completion timestamp."))
+  (cross-relation :wvme-vulnerability-diagnosis/wvmeVulnerabilityDiagnosisToCanonicalParent
+    (:from :wvme-vulnerability-diagnosis/DiagnosticSpecItem)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :wvme-vulnerability-diagnosis/canonicalTargetId))
 
   (action :wvme-vulnerability-diagnosis/register-desktop-bundle
     (:target :wvme-vulnerability-diagnosis/DesktopBundleArtifact)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a newly built Tauri desktop bundle artifact with its platform, version, and build metadata."))
+    (:meaning "Registers a new Tauri desktop bundle artifact into the ontology with platform target and version metadata."))
+
+  (action :wvme-vulnerability-diagnosis/confirm-scan-evidence
+    (:target :wvme-vulnerability-diagnosis/ScanEvidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a scan evidence record as manually confirmed by an operator, enabling downstream report generation."))
+
+  (action :wvme-vulnerability-diagnosis/advance-migration-step
+    (:target :wvme-vulnerability-diagnosis/MigrationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances the migration record to the next step in the wave plan, updating completion percentage and timestamps."))
+
+  (action :wvme-vulnerability-diagnosis/activate-operator-profile
+    (:target :wvme-vulnerability-diagnosis/OperatorProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates an operator profile, enabling its cron jobs and SOUL configuration for the diagnosis platform."))
 
   (action :wvme-vulnerability-diagnosis/review-diagnostic-spec
     (:target :wvme-vulnerability-diagnosis/DiagnosticSpecItem)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the lastReviewedAt timestamp and optionally toggles isActive for a diagnostic specification item."))
+    (:meaning "Initiates a review of a diagnostic specification item against OWASP and IPA standards, toggling enabled state."))
 
 )

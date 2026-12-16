@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DispatchMethod } from './DispatchMethod.js';
+import type { MigrationRecord } from './MigrationRecord.js';
+import type { DiagnosticSpecItem } from './DiagnosticSpecItem.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +18,40 @@ import type {
 
 export namespace OperatorProfile {
   export type PropertyKeys =
+    | 'activatedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'cronSchedule'
+    | 'cronJobCount'
     | 'egressPermitted'
     | 'entityId'
-    | 'evidenceScriptPath'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastActivatedAt'
+    | 'ontologyVerificationState'
     | 'profileName'
-    | 'soulDirective'
+    | 'repositoryAnchorId'
+    | 'soulDigest'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly managedMethods: DispatchMethod.ObjectSet;
+    readonly migrationRecords: MigrationRecord.ObjectSet;
+    readonly specItem: $SingleLinkAccessor<DiagnosticSpecItem>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,9 +61,9 @@ export namespace OperatorProfile {
     /**
      *   property status: active
      *
-     *   display name: 'CronSchedule'
+     *   display name: 'CronJobCount'
      */
-    readonly cronSchedule: $PropType['string'] | undefined;
+    readonly cronJobCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -60,12 +76,6 @@ export namespace OperatorProfile {
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EvidenceScriptPath'
-     */
-    readonly evidenceScriptPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +97,9 @@ export namespace OperatorProfile {
     /**
      *   property status: active
      *
-     *   display name: 'LastActivatedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastActivatedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +109,15 @@ export namespace OperatorProfile {
     /**
      *   property status: active
      *
-     *   display name: 'SoulDirective'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly soulDirective: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SoulDigest'
+     */
+    readonly soulDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +160,7 @@ export interface OperatorProfile extends $ObjectTypeDefinition {
     strictProps: OperatorProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OperatorProfile';
-    description: "A Hermes profile defining an operator's role, scheduled jobs, and permissions within the WVME platform.";
+    description: "Profile defining an operator's permissions, cron jobs, and SOUL configuration for the WVME diagnosis platform.";
     displayName: 'Operator Profile';
     icon: {
       type: 'blueprint';
@@ -153,18 +169,31 @@ export interface OperatorProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      managedMethods: $ObjectMetadata.Link<DispatchMethod, true>;
+      migrationRecords: $ObjectMetadata.Link<MigrationRecord, true>;
+      specItem: $ObjectMetadata.Link<DiagnosticSpecItem, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,9 +203,9 @@ export interface OperatorProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CronSchedule'
+       *   display name: 'CronJobCount'
        */
-      cronSchedule: $PropertyDef<'string', 'nullable', 'single'>;
+      cronJobCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,12 +218,6 @@ export interface OperatorProfile extends $ObjectTypeDefinition {
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EvidenceScriptPath'
-       */
-      evidenceScriptPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,9 +239,9 @@ export interface OperatorProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastActivatedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastActivatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +251,15 @@ export interface OperatorProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SoulDirective'
+       *   display name: 'RepositoryAnchorId'
        */
-      soulDirective: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SoulDigest'
+       */
+      soulDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,0 +1,78 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-wvme
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.wvmevulnerabilitydiagnosis.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-wvme")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 11)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "LISENCE.md")
+    (:md/role :doc)
+    (:md/bytes 156)
+    (:md/sha256 "20fb3cd2248e29725052ab0ef8375a2807913b268bda3e9571f80f5b32775d52"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 453)
+    (:md/sha256 "0da3857560d748904dac3cc3fa892627ff378515dc0a78b58e3007e8848fbbd3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "MIGRATION_STATUS.md")
+    (:md/role :doc)
+    (:md/bytes 4053)
+    (:md/sha256 "4509ea9aafa8e730eed4ba056538d23828c0e7e0766b64c7a3f82b7cb0e7d5d8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7451)
+    (:md/sha256 "fa68acb672a5476aaf7821f8f44d7db631b292aa85a0e246c99c4c9b6b44beb5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "STORY.md")
+    (:md/role :doc)
+    (:md/bytes 5667)
+    (:md/sha256 "371e7a76f68a1f133e647cab3d2d9dfccae597fb92407add342516989c8a36f1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "ToDo.md")
+    (:md/role :doc)
+    (:md/bytes 3192)
+    (:md/sha256 "d3730b1ff522aa87181bbef99b3bb5118f786d5e0d9823b237fc9987971e8b83"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "appview/README.md")
+    (:md/role :readme)
+    (:md/bytes 453)
+    (:md/sha256 "954afa5a568a4ddf0fda9da68b6fc7a57e06a8f54514855311097439155e7b3e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 9025)
+    (:md/sha256 "56a16fd0ec270070f8be4b710a007363bf081b200b721cac4d8b21fc5618a4e4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "docs/oracle-cljs-release-20261117.md")
+    (:md/role :doc)
+    (:md/bytes 1506)
+    (:md/sha256 "70b456822a5fe41c0f93e181e1b08966852091773767d4d92c3429acb7cda409"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 2030)
+    (:md/sha256 "607a88201fc80014d5409477b2e36d6430d5209a564227a161ac711a1d6ac1d8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "hermes/profiles/cyber-maint/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 3925)
+    (:md/sha256 "8a40fd59c5b4d9a8dd4b8ec592d77160c85d542d49b3b26f37b306db9afdaae3"))
+
+)

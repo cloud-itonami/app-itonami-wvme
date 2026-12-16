@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DiagnosticSpecItem } from './DiagnosticSpecItem.js';
 import type { ScanEvidence } from './ScanEvidence.js';
-import type { OperatorProfile } from './OperatorProfile.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +17,33 @@ import type {
 
 export namespace DispatchMethod {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAsync'
+    | 'isActive'
     | 'methodName'
-    | 'requestSchema'
-    | 'responseSchema'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'targetEndpoint'
     | 'timeoutMs'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveringSpecItems: $SingleLinkAccessor<DiagnosticSpecItem>;
-    readonly managingProfiles: $SingleLinkAccessor<OperatorProfile>;
-    readonly producedEvidence: ScanEvidence.ObjectSet;
+    readonly scanResults: ScanEvidence.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +77,9 @@ export namespace DispatchMethod {
     /**
      *   property status: active
      *
-     *   display name: 'IsAsync'
+     *   display name: 'IsActive'
      */
-    readonly isAsync: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -85,15 +89,21 @@ export namespace DispatchMethod {
     /**
      *   property status: active
      *
-     *   display name: 'RequestSchema'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly requestSchema: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResponseSchema'
+     *   display name: 'RegisteredAt'
      */
-    readonly responseSchema: $PropType['string'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -149,7 +159,7 @@ export interface DispatchMethod extends $ObjectTypeDefinition {
     requiredProps: 'entityId';
     apiName: 'DispatchMethod';
     description: 'An edge-layer method exposed by the appview worker that relays requests to the scanner orchestration service.';
-    displayName: 'Dispatcher Method';
+    displayName: 'Dispatch Method';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,20 +167,24 @@ export interface DispatchMethod extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveringSpecItems: $ObjectMetadata.Link<DiagnosticSpecItem, false>;
-      managingProfiles: $ObjectMetadata.Link<OperatorProfile, false>;
-      producedEvidence: $ObjectMetadata.Link<ScanEvidence, true>;
+      scanResults: $ObjectMetadata.Link<ScanEvidence, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +218,9 @@ export interface DispatchMethod extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAsync'
+       *   display name: 'IsActive'
        */
-      isAsync: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,15 +230,21 @@ export interface DispatchMethod extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RequestSchema'
+       *   display name: 'OntologyVerificationState'
        */
-      requestSchema: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResponseSchema'
+       *   display name: 'RegisteredAt'
        */
-      responseSchema: $PropertyDef<'string', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

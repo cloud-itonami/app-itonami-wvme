@@ -14,7 +14,9 @@ export {
   DesktopBundleArtifact,
   DiagnosticSpecItem,
   DispatchMethod,
+  RepositoryAnchor,
   MigrationRecord,
+  SekaiShushuDomain,
   OperatorProfile,
   ScanEvidence,
 } from './ontology/objects.js';

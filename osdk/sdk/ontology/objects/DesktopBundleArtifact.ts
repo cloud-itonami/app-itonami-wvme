@@ -17,31 +17,33 @@ import type {
 
 export namespace DesktopBundleArtifact {
   export type PropertyKeys =
-    | 'builtAt'
+    | 'bundleSizeBytes'
     | 'bundleVersion'
-    | 'capabilityManifest'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'nativeBinaryPath'
-    | 'platform'
+    | 'isSigned'
+    | 'ontologyVerificationState'
+    | 'platformTarget'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'webAssetManifest';
+    | 'validationDigest';
 
   export interface Links {
-    readonly trackingMigrations: $SingleLinkAccessor<MigrationRecord>;
+    readonly migrationRecord: $SingleLinkAccessor<MigrationRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BuiltAt'
+     *   display name: 'BundleSizeBytes'
      */
-    readonly builtAt: $PropType['timestamp'] | undefined;
+    readonly bundleSizeBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +53,9 @@ export namespace DesktopBundleArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'CapabilityManifest'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capabilityManifest: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,15 +89,33 @@ export namespace DesktopBundleArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'NativeBinaryPath'
+     *   display name: 'IsSigned'
      */
-    readonly nativeBinaryPath: $PropType['string'] | undefined;
+    readonly isSigned: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Platform'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly platform: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlatformTarget'
+     */
+    readonly platformTarget: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,12 +128,6 @@ export namespace DesktopBundleArtifact {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WebAssetManifest'
-     */
-    readonly webAssetManifest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +158,7 @@ export interface DesktopBundleArtifact extends $ObjectTypeDefinition {
     strictProps: DesktopBundleArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DesktopBundleArtifact';
-    description: 'A Tauri desktop application bundle artifact including native binaries, web assets, and capability manifests.';
+    description: 'Tauri desktop application bundle artifact containing the WVME diagnosis actor runtime and vendor assets.';
     displayName: 'Desktop Bundle Artifact';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface DesktopBundleArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trackingMigrations: $ObjectMetadata.Link<MigrationRecord, false>;
+      migrationRecord: $ObjectMetadata.Link<MigrationRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +182,9 @@ export interface DesktopBundleArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuiltAt'
+       *   display name: 'BundleSizeBytes'
        */
-      builtAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      bundleSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +194,9 @@ export interface DesktopBundleArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapabilityManifest'
+       *   display name: 'CanonicalTargetId'
        */
-      capabilityManifest: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,15 +230,33 @@ export interface DesktopBundleArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NativeBinaryPath'
+       *   display name: 'IsSigned'
        */
-      nativeBinaryPath: $PropertyDef<'string', 'nullable', 'single'>;
+      isSigned: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Platform'
+       *   display name: 'OntologyVerificationState'
        */
-      platform: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlatformTarget'
+       */
+      platformTarget: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,12 +269,6 @@ export interface DesktopBundleArtifact extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WebAssetManifest'
-       */
-      webAssetManifest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.DesktopBundleArtifact';
     status: 'ACTIVE';

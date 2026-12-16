@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerDesktopBundle {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    builtAt: {
-      displayName: 'BuiltAt';
+    bundleSizeBytes: {
+      displayName: 'BundleSizeBytes';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'integer';
     };
     bundleVersion: {
       displayName: 'BundleVersion';
@@ -23,8 +23,8 @@ export namespace registerDesktopBundle {
       nullable: false;
       type: 'string';
     };
-    capabilityManifest: {
-      displayName: 'CapabilityManifest';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -59,16 +59,34 @@ export namespace registerDesktopBundle {
       nullable: false;
       type: 'string';
     };
-    nativeBinaryPath: {
-      displayName: 'NativeBinaryPath';
+    isSigned: {
+      displayName: 'IsSigned';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    platformTarget: {
+      displayName: 'PlatformTarget';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    platform: {
-      displayName: 'Platform';
+    registeredAt: {
+      displayName: 'RegisteredAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -83,23 +101,17 @@ export namespace registerDesktopBundle {
       nullable: false;
       type: 'string';
     };
-    webAssetManifest: {
-      displayName: 'WebAssetManifest';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
   };
 
   /**
-   * Registers a newly built Tauri desktop bundle artifact with its platform, version, and build metadata.
+   * Registers a new Tauri desktop bundle artifact into the ontology with platform target and version metadata.
    */
   export interface Params {
-    readonly builtAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly bundleSizeBytes: ActionParam.PrimitiveType<'integer'>;
 
     readonly bundleVersion: ActionParam.PrimitiveType<'string'>;
 
-    readonly capabilityManifest?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,21 +123,25 @@ export namespace registerDesktopBundle {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly nativeBinaryPath: ActionParam.PrimitiveType<'string'>;
+    readonly isSigned?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly platform: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly platformTarget: ActionParam.PrimitiveType<'string'>;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly webAssetManifest?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a newly built Tauri desktop bundle artifact with its platform, version, and build metadata.
+     * Registers a new Tauri desktop bundle artifact into the ontology with platform target and version metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerDesktopBundle.Params,
@@ -140,30 +156,32 @@ export namespace registerDesktopBundle {
 }
 
 /**
- * Registers a newly built Tauri desktop bundle artifact with its platform, version, and build metadata.
+ * Registers a new Tauri desktop bundle artifact into the ontology with platform target and version metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [builtAt]
+ * @param {ActionParam.PrimitiveType<"integer">} bundleSizeBytes
  * @param {ActionParam.PrimitiveType<"string">} bundleVersion
- * @param {ActionParam.PrimitiveType<"string">} [capabilityManifest]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} nativeBinaryPath
- * @param {ActionParam.PrimitiveType<"string">} platform
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSigned]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} platformTarget
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [webAssetManifest]
  */
 export interface registerDesktopBundle extends ActionDefinition<registerDesktopBundle.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerDesktopBundle';
-    description: 'Registers a newly built Tauri desktop bundle artifact with its platform, version, and build metadata.';
+    description: 'Registers a new Tauri desktop bundle artifact into the ontology with platform target and version metadata.';
     displayName: 'Register Desktop Bundle';
     modifiedEntities: {
       DesktopBundleArtifact: {
