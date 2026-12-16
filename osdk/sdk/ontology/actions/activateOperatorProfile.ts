@@ -11,17 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateOperatorProfile {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activatedAt: {
+      displayName: 'ActivatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    cronSchedule: {
-      displayName: 'CronSchedule';
+    cronJobCount: {
+      displayName: 'CronJobCount';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -33,12 +45,6 @@ export namespace activateOperatorProfile {
       displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    evidenceScriptPath: {
-      displayName: 'EvidenceScriptPath';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
     executionMode: {
@@ -59,11 +65,11 @@ export namespace activateOperatorProfile {
       nullable: true;
       type: 'boolean';
     };
-    lastActivatedAt: {
-      displayName: 'LastActivatedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     profileName: {
       displayName: 'ProfileName';
@@ -71,8 +77,14 @@ export namespace activateOperatorProfile {
       nullable: false;
       type: 'string';
     };
-    soulDirective: {
-      displayName: 'SoulDirective';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    soulDigest: {
+      displayName: 'SoulDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,18 +104,20 @@ export namespace activateOperatorProfile {
   };
 
   /**
-   * Enables an operator profile by setting isActive to true and recording the activation timestamp.
+   * Activates an operator profile, enabling its cron jobs and SOUL configuration for the diagnosis platform.
    */
   export interface Params {
+    readonly activatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly cronSchedule: ActionParam.PrimitiveType<'string'>;
+    readonly cronJobCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
-
-    readonly evidenceScriptPath?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -111,11 +125,13 @@ export namespace activateOperatorProfile {
 
     readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastActivatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly profileName: ActionParam.PrimitiveType<'string'>;
 
-    readonly soulDirective: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly soulDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace activateOperatorProfile {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Enables an operator profile by setting isActive to true and recording the activation timestamp.
+     * Activates an operator profile, enabling its cron jobs and SOUL configuration for the diagnosis platform.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateOperatorProfile.Params,
@@ -140,30 +156,32 @@ export namespace activateOperatorProfile {
 }
 
 /**
- * Enables an operator profile by setting isActive to true and recording the activation timestamp.
+ * Activates an operator profile, enabling its cron jobs and SOUL configuration for the diagnosis platform.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [activatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} cronSchedule
+ * @param {ActionParam.PrimitiveType<"integer">} cronJobCount
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"string">} [evidenceScriptPath]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastActivatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} profileName
- * @param {ActionParam.PrimitiveType<"string">} soulDirective
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} soulDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateOperatorProfile extends ActionDefinition<activateOperatorProfile.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateOperatorProfile';
-    description: 'Enables an operator profile by setting isActive to true and recording the activation timestamp.';
+    description: 'Activates an operator profile, enabling its cron jobs and SOUL configuration for the diagnosis platform.';
     displayName: 'Activate Operator Profile';
     modifiedEntities: {
       OperatorProfile: {

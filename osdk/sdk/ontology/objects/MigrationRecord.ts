@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { OperatorProfile } from './OperatorProfile.js';
 import type { DesktopBundleArtifact } from './DesktopBundleArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,30 +18,47 @@ import type {
 
 export namespace MigrationRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
+    | 'completionPercent'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBlocking'
+    | 'isBlocked'
     | 'migrationStep'
-    | 'status'
-    | 'targetWave'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'startedAt'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'waveNumber';
 
   export interface Links {
-    readonly trackedArtifacts: DesktopBundleArtifact.ObjectSet;
+    readonly bundleArtifacts: DesktopBundleArtifact.ObjectSet;
+    readonly operatorProfile: $SingleLinkAccessor<OperatorProfile>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CompletedAt'
      */
     readonly completedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletionPercent'
+     */
+    readonly completionPercent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +92,9 @@ export namespace MigrationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsBlocking'
+     *   display name: 'IsBlocked'
      */
-    readonly isBlocking: $PropType['boolean'] | undefined;
+    readonly isBlocked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +104,21 @@ export namespace MigrationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetWave'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetWave: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +131,12 @@ export namespace MigrationRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WaveNumber'
+     */
+    readonly waveNumber: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +167,7 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
     strictProps: MigrationRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MigrationRecord';
-    description: 'A tracked migration step or status entry from MIGRATION_STATUS.md or migration.edn.';
+    description: 'Record tracking migration progress for the WVME platform components across repository waves.';
     displayName: 'Migration Record';
     icon: {
       type: 'blueprint';
@@ -146,13 +176,14 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trackedArtifacts: $ObjectMetadata.Link<DesktopBundleArtifact, true>;
+      bundleArtifacts: $ObjectMetadata.Link<DesktopBundleArtifact, true>;
+      operatorProfile: $ObjectMetadata.Link<OperatorProfile, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +192,21 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CompletedAt'
        */
       completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletionPercent'
+       */
+      completionPercent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +240,9 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBlocking'
+       *   display name: 'IsBlocked'
        */
-      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isBlocked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +252,21 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'OntologyVerificationState'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetWave'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetWave: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,6 +279,12 @@ export interface MigrationRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WaveNumber'
+       */
+      waveNumber: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.MigrationRecord';
     status: 'ACTIVE';

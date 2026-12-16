@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DispatchMethod } from './DispatchMethod.js';
 import type { ScanEvidence } from './ScanEvidence.js';
+import type { OperatorProfile } from './OperatorProfile.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +20,43 @@ import type {
 
 export namespace DiagnosticSpecItem {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'categoryCode'
     | 'createdAt'
     | 'diagnosisMethod'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ipaReference'
-    | 'majorCategory'
-    | 'minorCategory'
-    | 'owaspReference'
+    | 'isEnabled'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'severityWeight'
+    | 'subcategoryCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredByMethods: DispatchMethod.ObjectSet;
-    readonly mappedEvidence: $SingleLinkAccessor<ScanEvidence>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly evidenceRecords: ScanEvidence.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly validationOperators: OperatorProfile.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CategoryCode'
+     */
+    readonly categoryCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +96,39 @@ export namespace DiagnosticSpecItem {
     /**
      *   property status: active
      *
-     *   display name: 'IpaReference'
+     *   display name: 'IsEnabled'
      */
-    readonly ipaReference: $PropType['string'] | undefined;
+    readonly isEnabled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MajorCategory'
+     *   display name: 'LastModifiedAt'
      */
-    readonly majorCategory: $PropType['string'] | undefined;
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinorCategory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly minorCategory: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OwaspReference'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly owaspReference: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SeverityWeight'
      */
     readonly severityWeight: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubcategoryCode'
+     */
+    readonly subcategoryCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +171,7 @@ export interface DiagnosticSpecItem extends $ObjectTypeDefinition {
     strictProps: DiagnosticSpecItem.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DiagnosticSpecItem';
-    description: 'A single row in SPEC.tsv representing one diagnostic check aligned with IPA web-health or OWASP guidelines.';
+    description: 'A single diagnostic check item from SPEC.tsv aligned with OWASP Security Testing Guideline and IPA web health diagnosis specification.';
     displayName: 'Diagnostic Specification Item';
     icon: {
       type: 'blueprint';
@@ -155,19 +180,33 @@ export interface DiagnosticSpecItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredByMethods: $ObjectMetadata.Link<DispatchMethod, true>;
-      mappedEvidence: $ObjectMetadata.Link<ScanEvidence, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      evidenceRecords: $ObjectMetadata.Link<ScanEvidence, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      validationOperators: $ObjectMetadata.Link<OperatorProfile, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CategoryCode'
+       */
+      categoryCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +246,39 @@ export interface DiagnosticSpecItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IpaReference'
+       *   display name: 'IsEnabled'
        */
-      ipaReference: $PropertyDef<'string', 'nullable', 'single'>;
+      isEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MajorCategory'
+       *   display name: 'LastModifiedAt'
        */
-      majorCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinorCategory'
+       *   display name: 'OntologyVerificationState'
        */
-      minorCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OwaspReference'
+       *   display name: 'RepositoryAnchorId'
        */
-      owaspReference: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SeverityWeight'
        */
       severityWeight: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubcategoryCode'
+       */
+      subcategoryCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DispatchMethod } from './DispatchMethod.js';
 import type { DiagnosticSpecItem } from './DiagnosticSpecItem.js';
+import type { DispatchMethod } from './DispatchMethod.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,44 +18,47 @@ import type {
 
 export namespace ScanEvidence {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'capturedAt'
     | 'createdAt'
-    | 'cvssScore'
-    | 'detectedAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'evidencePayload'
+    | 'evidenceDigest'
     | 'executionMode'
-    | 'findingTitle'
+    | 'findingCount'
     | 'governanceStatus'
-    | 'scannerSource'
-    | 'severityLevel'
+    | 'isConfirmed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'riskScore'
+    | 'scanType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly mappedSpecItems: DiagnosticSpecItem.ObjectSet;
-    readonly producingMethod: $SingleLinkAccessor<DispatchMethod>;
+    readonly dispatchMethod: $SingleLinkAccessor<DispatchMethod>;
+    readonly specItem: $SingleLinkAccessor<DiagnosticSpecItem>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapturedAt'
+     */
+    readonly capturedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CvssScore'
-     */
-    readonly cvssScore: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DetectedAt'
-     */
-    readonly detectedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -71,9 +74,9 @@ export namespace ScanEvidence {
     /**
      *   property status: active
      *
-     *   display name: 'EvidencePayload'
+     *   display name: 'EvidenceDigest'
      */
-    readonly evidencePayload: $PropType['string'] | undefined;
+    readonly evidenceDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,9 +86,9 @@ export namespace ScanEvidence {
     /**
      *   property status: active
      *
-     *   display name: 'FindingTitle'
+     *   display name: 'FindingCount'
      */
-    readonly findingTitle: $PropType['string'] | undefined;
+    readonly findingCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +98,33 @@ export namespace ScanEvidence {
     /**
      *   property status: active
      *
-     *   display name: 'ScannerSource'
+     *   display name: 'IsConfirmed'
      */
-    readonly scannerSource: $PropType['string'] | undefined;
+    readonly isConfirmed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly severityLevel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RiskScore'
+     */
+    readonly riskScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScanType'
+     */
+    readonly scanType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +167,8 @@ export interface ScanEvidence extends $ObjectTypeDefinition {
     strictProps: ScanEvidence.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ScanEvidence';
-    description: 'A single finding or evidence artifact produced by the DAST scanner during a vulnerability diagnosis run.';
-    displayName: 'Scan Evidence Record';
+    description: 'Evidence artifact produced by the DAST scanner (zap-proxy) during vulnerability diagnosis execution.';
+    displayName: 'Scan Evidence';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,14 +176,14 @@ export interface ScanEvidence extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      mappedSpecItems: $ObjectMetadata.Link<DiagnosticSpecItem, true>;
-      producingMethod: $ObjectMetadata.Link<DispatchMethod, false>;
+      dispatchMethod: $ObjectMetadata.Link<DispatchMethod, false>;
+      specItem: $ObjectMetadata.Link<DiagnosticSpecItem, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,21 +192,21 @@ export interface ScanEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapturedAt'
+       */
+      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CvssScore'
-       */
-      cvssScore: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DetectedAt'
-       */
-      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,9 +222,9 @@ export interface ScanEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvidencePayload'
+       *   display name: 'EvidenceDigest'
        */
-      evidencePayload: $PropertyDef<'string', 'nullable', 'single'>;
+      evidenceDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,9 +234,9 @@ export interface ScanEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FindingTitle'
+       *   display name: 'FindingCount'
        */
-      findingTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      findingCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +246,33 @@ export interface ScanEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ScannerSource'
+       *   display name: 'IsConfirmed'
        */
-      scannerSource: $PropertyDef<'string', 'nullable', 'single'>;
+      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      severityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RiskScore'
+       */
+      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScanType'
+       */
+      scanType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

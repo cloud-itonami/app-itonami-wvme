@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.wvmevulnerabilitydiagnosis" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiWvme" as const;
 export const ONTOLOGY_DISPLAY_NAME = "WVME Vulnerability Diagnosis Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the WVME web-application vulnerability diagnosis platform, covering diagnostic specifications, dispatch orchestration, scanner evidence, and operator profiles." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for the WVME web-application vulnerability diagnosis platform covering diagnostic specifications, dispatch methods, scan evidence, migration records, operator profiles, and desktop bundle art" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "wvmeVulnerabilityDiagnosisToRepositoryAnchor",
+    "fromObject": "DiagnosticSpecItem",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "wvmeVulnerabilityDiagnosisToCanonicalParent",
+    "fromObject": "DiagnosticSpecItem",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
 export const SDK_PACKAGE_NAME = "@itonami/wvme-vulnerability-diagnosis-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -20,25 +42,25 @@ export const OBJECT_TYPE_PRIMARY_KEYS = {
   "DiagnosticSpecItem": "entityId",
   "DispatchMethod": "entityId",
   "ScanEvidence": "entityId",
-  "OperatorProfile": "entityId",
   "MigrationRecord": "entityId",
+  "OperatorProfile": "entityId",
   "DesktopBundleArtifact": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
-  "confirm-scan-evidence": {
-    "objectType": "ScanEvidence",
+  "register-desktop-bundle": {
+    "objectType": "DesktopBundleArtifact",
     "primaryKey": "entityId"
   },
-  "activate-operator-profile": {
-    "objectType": "OperatorProfile",
+  "confirm-scan-evidence": {
+    "objectType": "ScanEvidence",
     "primaryKey": "entityId"
   },
   "advance-migration-step": {
     "objectType": "MigrationRecord",
     "primaryKey": "entityId"
   },
-  "register-desktop-bundle": {
-    "objectType": "DesktopBundleArtifact",
+  "activate-operator-profile": {
+    "objectType": "OperatorProfile",
     "primaryKey": "entityId"
   },
   "review-diagnostic-spec": {
